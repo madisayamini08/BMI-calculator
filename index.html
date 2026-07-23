@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Advanced BMI Calculator with health tips, history, and reports." />
+  <title>BMI Calculator | Know Your Health</title>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background shapes -->
+  <div class="bg-shapes" aria-hidden="true">
+    <span class="shape shape-1"></span>
+    <span class="shape shape-2"></span>
+    <span class="shape shape-3"></span>
+    <span class="shape shape-4"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <span>BMI<span class="accent">Calc</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#calculator"><i class="fa-solid fa-calculator"></i> Calculator</a>
+        <a href="#table"><i class="fa-solid fa-table"></i> Categories</a>
+        <a href="#history"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+        <a href="#tips"><i class="fa-solid fa-lightbulb"></i> Tips</a>
+      </nav>
+      <button
+        id="themeToggle"
+        class="theme-toggle"
+        aria-label="Toggle dark mode"
+        title="Toggle theme"
+      >
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title fade-up">
+        Know Your <span class="accent">Body</span>,
+        <br />Improve Your <span class="accent">Health</span>
+      </h1>
+      <p class="hero-sub fade-up delay-1">
+        Calculate your Body Mass Index instantly with our modern, accurate,
+        and beautifully designed BMI calculator.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="container">
+    <!-- Calculator Card -->
+    <section id="calculator" class="card calculator-card fade-up">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-scale-balanced"></i> BMI Calculator</h2>
+        <p class="muted">Enter your details below to calculate your BMI.</p>
+      </div>
+
+      <form id="bmiForm" novalidate>
+        <div class="grid-2">
+          <!-- Height -->
+          <div class="input-group">
+            <label for="height">
+              <i class="fa-solid fa-ruler-vertical"></i> Height
+              <span
+                class="tooltip"
+                tabindex="0"
+                aria-label="What is height?"
+                data-tip="Your total height from the top of your head to the soles of your feet."
+              >
+                <i class="fa-solid fa-circle-question"></i>
+              </span>
+            </label>
+            <div class="input-row">
+              <input
+                type="number"
+                id="height"
+                name="height"
+                placeholder="e.g. 170"
+                step="any"
+                min="0"
+                aria-required="true"
+              />
+              <select id="heightUnit" aria-label="Height unit">
+                <option value="cm">cm</option>
+                <option value="ft">ft / in</option>
+              </select>
+            </div>
+            <!-- Extra inches field (hidden by default) -->
+            <div id="inchesWrap" class="input-row extra-row" hidden>
+              <input
+                type="number"
+                id="inches"
+                name="inches"
+                placeholder="Inches (e.g. 5)"
+                step="any"
+                min="0"
+              />
+              <span class="unit-label">in</span>
+            </div>
+          </div>
+
+          <!-- Weight -->
+          <div class="input-group">
+            <label for="weight">
+              <i class="fa-solid fa-weight-scale"></i> Weight
+              <span
+                class="tooltip"
+                tabindex="0"
+                aria-label="What is weight?"
+                data-tip="Your current body weight measured on a scale."
+              >
+                <i class="fa-solid fa-circle-question"></i>
+              </span>
+            </label>
+            <div class="input-row">
+              <input
+                type="number"
+                id="weight"
+                name="weight"
+                placeholder="e.g. 65"
+                step="any"
+                min="0"
+                aria-required="true"
+              />
+              <select id="weightUnit" aria-label="Weight unit">
+                <option value="kg">kg</option>
+                <option value="lbs">lbs</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional: Age & Gender for extra tips -->
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="age"><i class="fa-solid fa-user"></i> Age (optional)</label>
+            <input
+              type="number"
+              id="age"
+              name="age"
+              placeholder="e.g. 25"
+              min="2"
+              max="120"
+            />
+          </div>
+          <div class="input-group">
+            <label for="gender"><i class="fa-solid fa-venus-mars"></i> Gender (optional)</label>
+            <select id="gender">
+              <option value="">Select</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="calcBtn">
+            <i class="fa-solid fa-bolt"></i> Calculate BMI
+          </button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+          <button type="button" class="btn btn-ghost" id="voiceBtn" title="Voice input">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+        </div>
+
+        <!-- Error message -->
+        <div id="errorMsg" class="error-msg" role="alert" aria-live="polite"></div>
+      </form>
+
+      <!-- Loading -->
+      <div id="loader" class="loader" hidden>
+        <div class="spinner"></div>
+        <p>Calculating...</p>
+      </div>
+
+      <!-- Result -->
+      <div id="result" class="result" hidden>
+        <div class="result-top">
+          <div class="bmi-value">
+            <span class="label">Your BMI</span>
+            <span id="bmiNumber" class="number">0.00</span>
+            <span id="bmiCategory" class="category">—</span>
+          </div>
+          <div class="bmi-visual">
+            <div class="bmi-bar">
+              <div class="bmi-bar-fill" id="bmiBarFill"></div>
+              <div class="bmi-pointer" id="bmiPointer"></div>
+            </div>
+            <div class="bmi-bar-labels">
+              <span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="healthMsg" class="health-msg"></p>
+
+        <!-- Extra info cards -->
+        <div class="info-grid">
+          <div class="info-card">
+            <i class="fa-solid fa-weight-hanging"></i>
+            <h4>Ideal Weight Range</h4>
+            <p id="idealWeight">—</p>
+          </div>
+          <div class="info-card">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+            <h4>Daily Calories</h4>
+            <p id="calories">—</p>
+          </div>
+          <div class="info-card">
+            <i class="fa-solid fa-droplet"></i>
+            <h4>Water Intake</h4>
+            <p id="water">—</p>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="btn-row">
+          <button class="btn btn-primary" id="printBtn">
+            <i class="fa-solid fa-print"></i> Print Report
+          </button>
+          <button class="btn btn-secondary" id="downloadBtn">
+            <i class="fa-solid fa-file-pdf"></i> Download PDF
+          </button>
+          <button class="btn btn-ghost" id="shareBtn">
+            <i class="fa-solid fa-share-nodes"></i> Share
+          </button>
+        </div>
+      </div>
+
+      <!-- Confetti canvas -->
+      <canvas id="confetti" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- BMI Table -->
+    <section id="table" class="card fade-up">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-table-list"></i> BMI Classification</h2>
+        <p class="muted">Standard WHO categories for adults.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="bmi-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>BMI Range</th>
+              <th>Health Risk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="underweight">
+              <td><span class="dot dot-under"></span> Underweight</td>
+              <td>&lt; 18.5</td>
+              <td>Malnutrition, weak immunity</td>
+            </tr>
+            <tr data-cat="normal">
+              <td><span class="dot dot-normal"></span> Normal Weight</td>
+              <td>18.5 – 24.9</td>
+              <td>Low risk</td>
+            </tr>
+            <tr data-cat="overweight">
+              <td><span class="dot dot-over"></span> Overweight</td>
+              <td>25.0 – 29.9</td>
+              <td>Moderate risk</td>
+            </tr>
+            <tr data-cat="obese">
+              <td><span class="dot dot-obese"></span> Obese</td>
+              <td>≥ 30.0</td>
+              <td>High risk</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="card fade-up">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-chart-column"></i> BMI Visual Chart</h2>
+        <p class="muted">See where you stand across all categories.</p>
+      </div>
+      <canvas id="bmiChart" width="600" height="280" role="img" aria-label="BMI bar chart"></canvas>
+    </section>
+
+    <!-- History -->
+    <section id="history" class="card fade-up">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-clock-rotate-left"></i> BMI History</h2>
+        <p class="muted">Your recent calculations are saved locally.</p>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="clearHistoryBtn">
+          <i class="fa-solid fa-trash"></i> Clear History
+        </button>
+      </div>
+    </section>
+
+    <!-- Tips -->
+    <section id="tips" class="card fade-up">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-lightbulb"></i> Health Tips</h2>
+        <p class="muted">Personalized advice based on your BMI category.</p>
+      </div>
+      <div id="tipsList" class="tips-list"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        <i class="fa-solid fa-heart"></i> Made with care &copy;
+        <span id="year"></span> BMICalc. All rights reserved.
+      </p>
+      <p class="muted small">
+        Disclaimer: This tool is for informational purposes only and is not a
+        substitute for professional medical advice.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Notification container -->
+  <div id="notifications" class="notifications" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
